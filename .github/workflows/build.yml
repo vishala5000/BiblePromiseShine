@@ -1,0 +1,60 @@
+name: Build Signed APK
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Auto-sign with apksigner (v1+v2+v3)
+        run: |
+          set -e
+          mkdir -p signing
+          if [ ! -f signing/shine.p12 ]; then
+            keytool -genkeypair -v -keystore signing/shine.p12 -storetype PKCS12 \
+              -alias shine -keyalg RSA -keysize 2048 -validity 10950 \
+              -storepass shine123456 -dname "CN=Bible Promise Shine, OU=Mobile, O=Shine, C=IN"
+          fi
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          "$BT/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$BT/apksigner" sign --ks signing/shine.p12 --ks-key-alias shine \
+            --ks-pass pass:shine123456 --key-pass pass:shine123456 \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out BiblePromiseShine.apk aligned.apk
+          "$BT/apksigner" verify --verbose --print-certs BiblePromiseShine.apk
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BiblePromiseShine-signed-apk
+          path: BiblePromiseShine.apk
+      - name: Upload signing key backup (KEEP SAFE for future updates)
+        uses: actions/upload-artifact@v4
+        with:
+          name: signing-key-backup
+          path: signing/shine.p12
+      - name: Publish Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Bible Promise Shine v1.0.${{ github.run_number }}
+          files: BiblePromiseShine.apk

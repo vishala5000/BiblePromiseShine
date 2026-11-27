@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <com.biblepromiseshine.app.ShineView
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+
+    <LinearLayout android:id="@+id/mainRoot" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:padding="18dp" android:visibility="gone">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:id="@+id/appTitle" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="Bible Promise Shine"
+                android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
+            <TextView android:id="@+id/langBtn" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="🌐" android:textSize="26sp"
+                android:padding="6dp" />
+        </LinearLayout>
+        <TextView android:id="@+id/dateChip" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp"
+            android:background="@drawable/chip_bg" android:paddingLeft="14dp" android:paddingRight="14dp"
+            android:paddingTop="7dp" android:paddingBottom="7dp" android:textColor="#FFFFFF" android:textSize="13sp" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:layout_marginTop="14dp">
+            <LinearLayout android:id="@+id/card" android:orientation="vertical"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/card_bg" android:elevation="10dp"
+                android:padding="22dp" android:gravity="center">
+                <TextView android:id="@+id/todayLabel" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="✨ Today's Promise ✨"
+                    android:textColor="#B8860B" android:textSize="14sp" android:textStyle="bold"
+                    android:layout_marginBottom="10dp" />
+                <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+                    android:layout_weight="1" android:fillViewport="true" android:scrollbars="none">
+                    <TextView android:id="@+id/promiseText" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:gravity="center"
+                        android:textColor="#3A0CA3" android:textSize="22sp"
+                        android:lineSpacingExtra="6dp" android:padding="6dp" />
+                </ScrollView>
+            </LinearLayout>
+        </FrameLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="14dp">
+            <Button android:id="@+id/shareBtn" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="56dp" android:background="@drawable/btn_gradient"
+                android:text="📤 Share Promise" android:textColor="#FFFFFF" android:textSize="17sp"
+                android:textStyle="bold" android:textAllCaps="false" android:stateListAnimator="@null" />
+            <Button android:id="@+id/replayBtn" android:layout_width="56dp" android:layout_height="56dp"
+                android:layout_marginStart="10dp" android:background="@drawable/btn_replay"
+                android:text="✨" android:textSize="22sp" android:stateListAnimator="@null" />
+        </LinearLayout>
+        <WebView android:id="@+id/adWeb" android:layout_width="match_parent"
+            android:layout_height="110dp" android:layout_marginTop="12dp" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/pickerRoot" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:padding="30dp" android:visibility="gone">
+        <ImageView android:layout_width="110dp" android:layout_height="110dp"
+            android:src="@mipmap/ic_launcher" android:contentDescription="logo" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:text="Bible Promise Shine"
+            android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center"
+            android:text="Choose your language • ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ"
+            android:textColor="#EEDDFF" android:textSize="15sp" />
+        <Button android:id="@+id/btnEn" android:layout_width="260dp" android:layout_height="58dp"
+            android:layout_marginTop="30dp" android:background="@drawable/btn_lang"
+            android:text="English" android:textColor="#FFFFFF" android:textSize="20sp"
+            android:textStyle="bold" android:textAllCaps="false" android:stateListAnimator="@null" />
+        <Button android:id="@+id/btnKn" android:layout_width="260dp" android:layout_height="58dp"
+            android:layout_marginTop="14dp" android:background="@drawable/btn_lang"
+            android:text="ಕನ್ನಡ" android:textColor="#FFFFFF" android:textSize="20sp"
+            android:textStyle="bold" android:textAllCaps="false" android:stateListAnimator="@null" />
+    </LinearLayout>
+</FrameLayout>
